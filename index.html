@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capturador de Firmas</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>✍️ Capturador de Firmas</h1>
+        <p class="subtitle">Dibuja tu firma en el recuadro y descárgala en el formato que prefieras</p>
+
+        <div class="options">
+            <div class="option-group">
+                <label>Color de Trazo</label>
+                <input type="color" id="colorPicker" value="#000000">
+            </div>
+
+            <div class="option-group">
+                <label>Grosor: <span class="range-value" id="thicknessValue">3</span>px</label>
+                <input type="range" id="thickness" min="1" max="10" value="3">
+            </div>
+
+            <div class="option-group">
+                <label>Formato de Descarga</label>
+                <select id="formatSelect">
+                    <option value="png">PNG (Transparente)</option>
+                    <option value="jpeg">JPEG (Fondo Blanco)</option>
+                    <option value="webp">WebP</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="signatureCanvas" width="740" height="300"></canvas>
+            <div class="watermark">Firma aquí</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-clear" onclick="clearCanvas()">🗑️ Limpiar</button>
+            <button class="btn-download" onclick="downloadSignature()">💾 Descargar</button>
+            <button class="btn-base64" onclick="showBase64()">📋 Ver Base64</button>
+        </div>
+
+        <div class="output-label" id="base64Label">Código Base64 (copiar y pegar):</div>
+        <textarea id="base64Output" readonly></textarea>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
